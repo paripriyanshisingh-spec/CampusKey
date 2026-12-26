@@ -150,7 +150,7 @@ a {
 	text-underline-offset: 3px;
 	text-transform: uppercase;
 	letter-spacing: 1px;
-	color: var(--black);
+	color: var(--c-gray-dark);
 	transition: all 300ms ease-in-out;
 }
 
@@ -158,8 +158,8 @@ a {
 .nav_item a:focus,
 .nav_item a:hover,
 .nav_item a:active {
-	color: var(--c-teal);
-	text-decoration-color: var(--c-teal);
+	color: var(--c-teal-bg);
+	text-decoration-color: var(--c-teal-bg);
 }
 
 .menu_button {
@@ -235,7 +235,7 @@ svg {
 	.main_menu {
 		flex-direction: column;
 		flex: 0 0 auto;
-		border-top: 3px dotted var(--c-gray);
+		border-top: 3px dotted var(--c-gray-dark);
 	}
 
 	.nav_logo {
@@ -246,6 +246,6 @@ svg {
 	.nav_item {
 		width: 100%;
 		text-align: center  ;
-		border-bottom: 3px dotted var(--c-gray);
+		border-bottom: 3px dotted var(--c-gray-dark);
 	}
 }
