@@ -194,7 +194,7 @@ svg {
 	.menu_button:focus svg,
 	.menu_button:hover svg,
 	.menu_button:active svg {
-		stroke: var(--c-white);
+		stroke: var(--c-teal-light);
 	}
 
 	.close_button {
