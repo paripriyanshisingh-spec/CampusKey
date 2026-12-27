@@ -1,48 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CampusKey</title>
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <!-- Tells phones to use their real width instead of pretending to be a computer. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Borrow wheelchairs, walkers and shower chairs for free, and book hospital rooms by the hour.">
+  <title>CampusKey</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Runs before the page is drawn, so saved reading settings never flash. -->
+  <script src="/js/display.js"></script>
+  <script type="module" src="/js/common.js"></script>
+  <!-- type="module" lets this script import from other files, and also makes it
+       wait until the page has been read. -->
+  <script type="module" src="/js/home.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
-
 <body>
-    <header>
-        <nav id="mainNav" class="navigation">
-			<button class="menu_button close_button" aria-label="Close Menu">
-				<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M368 368L144 144M368 144L144 368" /></svg>
-			</button>
-			<img class="nav_logo" src="./campuskey-logo.png" alt="CampusKey">
-			<ul class="main_menu">
-				<li class="nav_item"><a class="" href="">Services</a></li>
-				<li class="nav_item"><a href="">How it Works</a></li>
-				<li class="nav_item"><a href="">Help</a></li>
-				<li class="nav_item"><a href="">Sign In</a></li>
-			</ul>
-		</nav>
-    </header>
-   
-    <div class="wrapper">
-        <h1>CampusKey</h1>
-        <p></p>
+{{header}}
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1>The Key to Campus Life.</h1>
+      <p>CampusKey is a resource shared amongst students, managed by faculty to provide access to study rooms, computer labs, laboratories, to borrow equipment and for requesting services.</p>
+      <div class="button-row">
+        <a class="button" href="/equipment">Borrow equipment</a>
+        <a class="button plain" href="/rooms">Book a room</a>
+        <a class="button plain" href="/about">Request Services</a>
+        <a class="button plain" href="/about">About</a>
+        <a class="button plain" href="/help">Help</a>
+      </div>
     </div>
-    <main id="main-content">
-        <div class="container">
-            <div class="card">
-                <h2>Welcome to CampusKey</h2>
-            </div>
-        </div>
-    </main>
-    <footer>
-        <p>&copy; 2024 CampusKey. All rights reserved.</p>
-    </footer>
+
+    <!-- The yellow rail. home.js fills it with live counts from the database.
+         tabindex="0" lets keyboard users select it and scroll with the arrows. -->
+    <div class="rail-scroller" tabindex="0" role="region" aria-label="Popular equipment">
+      <ul class="rail" id="rail"></ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="message" id="message" role="status"></p>
+
+    <section class="section">
+      <h2>How borrowing works</h2>
+      <!-- <ol> is an ordered list, because the order of these steps matters. -->
+      <ol class="steps">
+        <li>
+          <h3>Choose your dates</h3>
+          <p>The calendar for each item shows how many are free every day.</p>
+        </li>
+        <li>
+          <h3>Send a request</h3>
+          <p>A faculty member reviews it.</p>
+        </li>
+        <li>
+          <h3>Pick it up</h3>
+          <p>You can pick up the equipment from the designated location.</p>
+        </li>
+        <li>
+          <h3>Bring it back</h3>
+          <p>Return the equipment to the designated location when you're done.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section two-columns">
+      <div>
+        <h2>Why a Campus Resource  directory is important</h2>
+        <p>Many students need lab equipment for their classes, some need the equipment for a while to conduct important research while other students may need it more urgently to finish upcoming assignments on time. CampusKey is the solution to this challenge.</p>
+        <p>Paper sign-out sheets make sharing hard. They cannot show what is free next Tuesday, what is overdue, or what still needs cleaning. CampusKey keeps track of all three.</p>
+      </div>
+
+      <!-- Each number links to its source on the About page. -->
+      <ul class="facts plain-list">
+        <li><strong>More than 1 in 4</strong> adults in the United States has some type of disability. <a href="/about#source-1" aria-label="Source 1">[1]</a></li>
+        <li><strong>Nearly 319,000</strong> older people are hospitalized for hip fractures each year. <a href="/about#source-2" aria-label="Source 2">[2]</a></li>
+        <li><strong>20%</strong> of the approved cost of a wheelchair is still paid by the patient under Medicare Part B, after the deductible. <a href="/about#source-4" aria-label="Source 4">[4]</a></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Need a study room at your university?</h2>
+      <p>Move through the day on our floor plan and watch rooms open and fill. Pick one, choose an hour and it's yours.</p>
+      <a class="button" href="/rooms">Open the floor plan</a>
+    </section>
+  </div>
+</main>
+
+{{footer}}
 </body>
 </html>
