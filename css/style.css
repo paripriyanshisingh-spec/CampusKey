@@ -1,6 +1,63 @@
+
+/* navbar */
+
+.header-row {
+  display: flex;  /* puts everything in the navbar side by side */
+  flex-wrap: wrap; /* allows all the elements to drop to a new line on narrow screens */
+  align-items: center; /* lines them up vertically */
+  justify-content: space-between; /* puts the logo and navigation at opposite ends */
+  gap: 0.5rem 1.75rem; /* sets space between all elements */
+  padding-top: 0.75rem; /* adds space above */
+  padding-bottom: 0.75rem; /* adds space below */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.header-row nav {
+  flex: 1;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.display-settings {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.menu a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: var(--c-gray-dark);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu a:hover,
+.menu button:hover { border-color: var(--line); }
+
+@layer global{
 /* Colors */
 :root {
-    --c-white: hwb(0 92% 8%);	/* main background */
+    --c-white: hwb(0 99% 1%);	/* main background */
     --c-gray-dark: hsl(201, 54%, 14%);		/* text and outlines */
 	--c-gray: hsl(170, 19%, 32%);		/* less important text */
     --c-teal-bg: hsl(140, 27%, 96%);	 /* tinted background, like a painted wall */
@@ -19,6 +76,7 @@
     --color-hero-bg: var(--c-teal-bg);
     --color-primary-button-bg: var(--c-teal-light);
     --color-primary-button-hover-bg: var(--c-teal-dark);
+    --color-primary-button-text-hover: var(--color-text-light);
     --color-button-primary-text: var(--c-gray-dark);
     --color-button-secondary-bg: var(--c-transparent);
     --color-button-secondary-border: var(--c-gray-dark);
@@ -28,7 +86,7 @@
 }
 /*
   Text and background pairs have a contrast of at least 4.5 to 1, the WCAG
-  accessibility minimum (source 10 on the About page).
+  accessibility minimum.
 */
 
 /* The high contrast setting only changes the variables. Everything that uses
@@ -76,6 +134,7 @@ body{
     font-style: normal;
     color: var(--color-text-dark);
     background-color: var(--color-main-bg);
+    margin: 0;
 }
 
 h1, 
@@ -100,5 +159,45 @@ a {
     text-decoration: none;
 }
 
+.wrap {
+  max-width: 78rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-right: 10px;
+  padding-left: 10px;
+
+  /* ...  */
+}
+
+.hero-title img{
+width: 300px;
+}
+
+}
+
+
+
+
+
+@layer utility{
+	.visually-hidden{
+	position: absolute;
+	left: -10000px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+
+	&.skip:focus{
+		left: 0;
+		width: auto;
+		height: auto;
+		background: white;
+		padding: 10px;
+		border: 1px solid;
+	}
+}
+
+}
 
 
