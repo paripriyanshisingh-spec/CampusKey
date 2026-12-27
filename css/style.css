@@ -1,14 +1,17 @@
 /* Colors */
 :root {
-    --c-white: hsl(0, 0%, 87%);
-    --c-gray-dark: hsl(201, 54%, 14%);
-    --c-teal-bg: hsl(140, 27%, 96%);
-    --c-teal-light: hsl(148, 35%, 78%);
-    --c-teal-dark: hsl(167, 19%, 43%);
-    --c-coral: hsl(16, 45%, 62%);
+    --c-white: hwb(0 92% 8%);	/* main background */
+    --c-gray-dark: hsl(201, 54%, 14%);		/* text and outlines */
+	--c-gray: hsl(170, 19%, 32%);		/* less important text */
+    --c-teal-bg: hsl(140, 27%, 96%);	 /* tinted background, like a painted wall */
+    --c-teal-light: hsl(148, 35%, 78%);	
+    --c-teal-dark: hsl(167, 19%, 43%); 	/* links and buttons */
+    --c-coral: hsl(16, 45%, 62%);		
+	--red: hsl(5, 72%, 37%);          /* overdue and errors */
     --c-light-yellow: hsl(40, 94%, 79%);
     --c-transparent: transparent;
     --c-yellow-bg: hsl(39, 100%, 94%);
+	--line: #a9c2bc;         	/* thin borders */
 
     --color-main-bg: var(--c-white);
     --color-text-dark: var(--c-gray-dark);
@@ -22,6 +25,26 @@
     --color-button-secondary-text: var(--c-gray-dark);
     --color-full-width-bg: var(--c-yellow-bg);
 
+}
+/*
+  Text and background pairs have a contrast of at least 4.5 to 1, the WCAG
+  accessibility minimum (source 10 on the About page).
+*/
+
+/* The high contrast setting only changes the variables. Everything that uses
+   them updates by itself. */
+:root.high-contrast {
+  --c-gray-dark: #000000;
+  --c-gray: #000000;
+  --c-teal-dark: #00352d;
+  --c-white: #ffffff;
+  --red: #7a0000;
+  --line: #000000;
+}
+
+/* Sizes */
+:root.large-text {
+  font-size: 125%;
 }
 
 /* Fonts */
@@ -39,7 +62,7 @@
     --font-size-h2: var(--fs-36);
 
     @media(width >= calc(600/ 16 * 1rem)){
-        --font-sizetopnav: var(--fs-16);
+        --font-size-topnav: var(--fs-16);
         --font-size-h1: var(--fs-72);
         --font-size-h2: var(--fs-48);
     }
@@ -49,7 +72,7 @@ body{
     font-family: "Raleway", sans-serif;
     line-height: 1.3;
     font-optical-sizing: auto;
-    font-weight: 100;
+    font-weight: 400;
     font-style: normal;
     color: var(--color-text-dark);
     background-color: var(--color-main-bg);
@@ -76,5 +99,6 @@ h3{
 a {
     text-decoration: none;
 }
+
 
 
